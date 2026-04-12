@@ -1,0 +1,8 @@
+migration-runs/
+__pycache__/
+*.pyc
+.env
+run_migration.sh
+backp/
+spring-quarkus-perf-comparison/
+spring-to-quarkus-migration/
