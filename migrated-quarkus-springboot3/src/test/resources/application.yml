@@ -1,0 +1,11 @@
+quarkus:
+  datasource:
+    db-kind: h2
+    username: sa
+    password: ""
+    jdbc:
+      url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE
+  hibernate-orm:
+    database:
+      generation: drop-and-create
+    sql-load-script: "no-file"

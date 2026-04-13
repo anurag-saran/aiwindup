@@ -1,0 +1,34 @@
+quarkus:
+  application:
+    name: springboot3
+  datasource:
+    db-kind: postgresql
+    devservices:
+      image-name: postgres:17
+    jdbc:
+      max-size: 50
+  hibernate-orm:
+    database:
+      generation: none
+    sql-load-script: import.sql
+    fetch:
+      batch-size: 16
+    log:
+      sql: false
+  jackson:
+    serialization-inclusion: non-empty
+  otel:
+    traces:
+      sampler: traceidratio
+      sampler:
+        arg: "0.1"
+  http:
+    port: 8080
+
+"%prod":
+  quarkus:
+    datasource:
+      username: fruits
+      password: fruits
+      jdbc:
+        url: jdbc:postgresql://localhost:5432/fruits

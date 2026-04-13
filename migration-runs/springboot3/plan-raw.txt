@@ -1,0 +1,586 @@
+
+
+```json
+{
+  "module": "springboot3",
+  "created": "2026-04-13",
+  "steps": [
+    {
+      "step": 1,
+      "description": "Replace pom.xml parent from spring-boot-starter-parent to quarkus-bom and quarkus-maven-plugin",
+      "file": "pom.xml",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "    <parent>\n        <groupId>org.springframework.boot</groupId>\n        <artifactId>spring-boot-starter-parent</artifactId>",
+          "replace": "    <parent>\n        <groupId>io.quarkus.platform</groupId>\n        <artifactId>quarkus-bom</artifactId>"
+        }
+      ],
+      "verify_command": "grep -c 'quarkus-bom' pom.xml",
+      "verify_expected": "1"
+    },
+    {
+      "step": 2,
+      "description": "Change parent packaging to pom",
+      "file": "pom.xml",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "        <relativePath/> <!-- lookup parent from repository -->",
+          "replace": "        <type>pom</type>\n        <relativePath/>"
+        }
+      ],
+      "verify_command": "grep -c '<type>pom</type>' pom.xml",
+      "verify_expected": "1"
+    },
+    {
+      "step": 3,
+      "description": "Remove spring-boot-starter-data-jpa dependency",
+      "file": "pom.xml",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-data-jpa</artifactId>\n        </dependency>",
+          "replace": ""
+        }
+      ],
+      "verify_command": "grep -c 'spring-boot-starter-data-jpa' pom.xml",
+      "verify_expected": "0"
+    },
+    {
+      "step": 4,
+      "description": "Remove spring-boot-starter-web dependency",
+      "file": "pom.xml",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-web</artifactId>\n        </dependency>",
+          "replace": ""
+        }
+      ],
+      "verify_command": "grep -c 'spring-boot-starter-web' pom.xml",
+      "verify_expected": "0"
+    },
+    {
+      "step": 5,
+      "description": "Remove spring-boot-starter-validation dependency",
+      "file": "pom.xml",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-validation</artifactId>\n        </dependency>",
+          "replace": ""
+        }
+      ],
+      "verify_command": "grep -c 'spring-boot-starter-validation' pom.xml",
+      "verify_expected": "0"
+    },
+    {
+      "step": 6,
+      "description": "Remove spring-boot-starter-actuator dependency",
+      "file": "pom.xml",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-actuator</artifactId>\n        </dependency>",
+          "replace": ""
+        }
+      ],
+      "verify_command": "grep -c 'spring-boot-starter-actuator' pom.xml",
+      "verify_expected": "0"
+    },
+    {
+      "step": 7,
+      "description": "Remove micrometer-registry-prometheus dependency",
+      "file": "pom.xml",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "        <dependency>\n            <groupId>io.micrometer</groupId>\n            <artifactId>micrometer-registry-prometheus</artifactId>\n        </dependency>",
+          "replace": ""
+        }
+      ],
+      "verify_command": "grep -c 'micrometer-registry-prometheus' pom.xml",
+      "verify_expected": "0"
+    },
+    {
+      "step": 8,
+      "description": "Remove micrometer-java21 dependency",
+      "file": "pom.xml",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "        <dependency>\n            <groupId>io.micrometer</groupId>\n            <artifactId>micrometer-java21</artifactId>\n        </dependency>",
+          "replace": ""
+        }
+      ],
+      "verify_command": "grep -c 'micrometer-java21' pom.xml",
+      "verify_expected": "0"
+    },
+    {
+      "step": 9,
+      "description": "Remove hibernate-jcache dependency",
+      "file": "pom.xml",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "        <dependency>\n            <groupId>org.hibernate.orm</groupId>\n            <artifactId>hibernate-jcache</artifactId>\n        </dependency>",
+          "replace": ""
+        }
+      ],
+      "verify_command": "grep -c 'hibernate-jcache' pom.xml",
+      "verify_expected": "0"
+    },
+    {
+      "step": 10,
+      "description": "Remove caffeine dependency",
+      "file": "pom.xml",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "        <dependency>\n            <groupId>com.github.ben-manes.caffeine</groupId>\n            <artifactId>caffeine</artifactId>\n        </dependency>",
+          "replace": ""
+        }
+      ],
+      "verify_command": "grep -c 'com.github.ben-manes.caffeine' pom.xml",
+      "verify_expected": "0"
+    },
+    {
+      "step": 11,
+      "description": "Remove caffeine jcache dependency",
+      "file": "pom.xml",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "        <dependency>\n            <groupId>com.github.ben-manes.caffeine</groupId>\n            <artifactId>jcache</artifactId>\n        </dependency>",
+          "replace": ""
+        }
+      ],
+      "verify_command": "grep -c 'artifactId>jcache' pom.xml",
+      "verify_expected": "0"
+    },
+    {
+      "step": 12,
+      "description": "Remove opentelemetry-spring-boot-starter dependency",
+      "file": "pom.xml",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "        <dependency>\n            <groupId>io.opentelemetry.instrumentation</groupId>\n            <artifactId>opentelemetry-spring-boot-starter</artifactId>\n        </dependency>",
+          "replace": ""
+        }
+      ],
+      "verify_command": "grep -c 'opentelemetry-spring-boot-starter' pom.xml",
+      "verify_expected": "0"
+    },
+    {
+      "step": 13,
+      "description": "Remove spring-boot-starter-test dependency",
+      "file": "pom.xml",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-starter-test</artifactId>\n            <scope>test</scope>\n        </dependency>",
+          "replace": ""
+        }
+      ],
+      "verify_command": "grep -c 'spring-boot-starter-test' pom.xml",
+      "verify_expected": "0"
+    },
+    {
+      "step": 14,
+      "description": "Remove spring-boot-testcontainers dependency",
+      "file": "pom.xml",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "        <dependency>\n            <groupId>org.springframework.boot</groupId>\n            <artifactId>spring-boot-testcontainers</artifactId>\n            <scope>test</scope>\n        </dependency>",
+          "replace": ""
+        }
+      ],
+      "verify_command": "grep -c 'spring-boot-testcontainers' pom.xml",
+      "verify_expected": "0"
+    },
+    {
+      "step": 15,
+      "description": "Remove testcontainers postgresql dependency",
+      "file": "pom.xml",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "        <dependency>\n            <groupId>org.testcontainers</groupId>\n            <artifactId>postgresql</artifactId>\n            <scope>test</scope>\n        </dependency>",
+          "replace": ""
+        }
+      ],
+      "verify_command": "grep -c 'org.testcontainers' pom.xml",
+      "verify_expected": "0"
+    },
+    {
+      "step": 16,
+      "description": "Remove postgresql runtime dependency (will be replaced by quarkus-jdbc-postgresql)",
+      "file": "pom.xml",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "        <dependency>\n            <groupId>org.postgresql</groupId>\n            <artifactId>postgresql</artifactId>\n            <scope>runtime</scope>\n        </dependency>",
+          "replace": ""
+        }
+      ],
+      "verify_command": "grep -c 'org.postgresql' pom.xml",
+      "verify_expected": "0"
+    },
+    {
+      "step": 17,
+      "description": "Remove spring-boot-maven-plugin from build plugins",
+      "file": "pom.xml",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "            <plugin>\n                <groupId>org.springframework.boot</groupId>\n                <artifactId>spring-boot-maven-plugin</artifactId>\n            </plugin>",
+          "replace": ""
+        }
+      ],
+      "verify_command": "grep -c 'spring-boot-maven-plugin' pom.xml",
+      "verify_expected": "0"
+    },
+    {
+      "step": 18,
+      "description": "Remove hibernate-enhance-maven-plugin from build plugins",
+      "file": "pom.xml",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "            <plugin>\n                <groupId>org.hibernate.orm</groupId>\n                <artifactId>hibernate-enhance-maven-plugin</artifactId>",
+          "replace": "            <!-- hibernate-enhance-maven-plugin removed"
+        }
+      ],
+      "verify_command": "grep -c 'hibernate-enhance-maven-plugin' pom.xml",
+      "verify_expected": "1"
+    },
+    {
+      "step": 19,
+      "description": "Remove native-maven-plugin from build plugins",
+      "file": "pom.xml",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "            <plugin>\n                <groupId>org.graalvm.buildtools</groupId>\n                <artifactId>native-maven-plugin</artifactId>\n            </plugin>",
+          "replace": ""
+        }
+      ],
+      "verify_command": "grep -c 'native-maven-plugin' pom.xml",
+      "verify_expected": "0"
+    },
+    {
+      "step": 20,
+      "description": "Add all Quarkus dependencies and plugins to pom.xml",
+      "file": "pom.xml",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "    </dependencies>",
+          "replace": "        <dependency>\n            <groupId>io.quarkus</groupId>\n            <artifactId>quarkus-resteasy-reactive-jackson</artifactId>\n        </dependency>\n        <dependency>\n            <groupId>io.quarkus</groupId>\n            <artifactId>quarkus-hibernate-orm-panache</artifactId>\n        </dependency>\n        <dependency>\n            <groupId>io.quarkus</groupId>\n            <artifactId>quarkus-hibernate-validator</artifactId>\n        </dependency>\n        <dependency>\n            <groupId>io.quarkus</groupId>\n            <artifactId>quarkus-jdbc-postgresql</artifactId>\n        </dependency>\n        <dependency>\n            <groupId>io.quarkus</groupId>\n            <artifactId>quarkus-smallrye-health</artifactId>\n        </dependency>\n        <dependency>\n            <groupId>io.quarkus</groupId>\n            <artifactId>quarkus-micrometer-registry-prometheus</artifactId>\n        </dependency>\n        <dependency>\n            <groupId>io.quarkus</groupId>\n            <artifactId>quarkus-opentelemetry</artifactId>\n        </dependency>\n        <dependency>\n            <groupId>io.quarkus</groupId>\n            <artifactId>quarkus-arc</artifactId>\n        </dependency>\n        <dependency>\n            <groupId>io.quarkus</groupId>\n            <artifactId>quarkus-junit5</artifactId>\n            <scope>test</scope>\n        </dependency>\n        <dependency>\n            <groupId>io.quarkus</groupId>\n            <artifactId>quarkus-junit5-mockito</artifactId>\n            <scope>test</scope>\n        </dependency>\n        <dependency>\n            <groupId>io.rest-assured</groupId>\n            <artifactId>rest-assured</artifactId>\n            <scope>test</scope>\n        </dependency>\n        <dependency>\n            <groupId>org.assertj</groupId>\n            <artifactId>assertj-core</artifactId>\n            <version>3.27.3</version>\n            <scope>test</scope>\n        </dependency>\n        <dependency>\n            <groupId>io.quarkus</groupId>\n            <artifactId>quarkus-jdbc-h2</artifactId>\n            <scope>test</scope>\n        </dependency>\n    </dependencies>"
+        }
+      ],
+      "verify_command": "grep -c 'quarkus-resteasy-reactive-jackson' pom.xml",
+      "verify_expected": "1"
+    },
+    {
+      "step": 21,
+      "description": "Add quarkus-maven-plugin and maven-failsafe-plugin to build plugins",
+      "file": "pom.xml",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "        </plugins>",
+          "replace": "            <plugin>\n                <groupId>io.quarkus.platform</groupId>\n                <artifactId>quarkus-maven-plugin</artifactId>\n                <version>${project.parent.version}</version>\n                <extensions>true</extensions>\n                <executions>\n                    <execution>\n                        <goals>\n                            <goal>build</goal>\n                            <goal>generate-code</goal>\n                            <goal>generate-code-tests</goal>\n                        </goals>\n                    </execution>\n                </executions>\n            </plugin>\n            <plugin>\n                <artifactId>maven-compiler-plugin</artifactId>\n                <version>3.13.0</version>\n                <configuration>\n                    <compilerArgs>\n                        <arg>-parameters</arg>\n                    </compilerArgs>\n                </configuration>\n            </plugin>\n            <plugin>\n                <artifactId>maven-surefire-plugin</artifactId>\n                <version>3.5.2</version>\n                <configuration>\n                    <systemPropertyVariables>\n                        <java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>\n                        <maven.home>${maven.home}</maven.home>\n                    </systemPropertyVariables>\n                </configuration>\n            </plugin>\n            <plugin>\n                <artifactId>maven-failsafe-plugin</artifactId>\n                <version>3.5.2</version>\n                <executions>\n                    <execution>\n                        <goals>\n                            <goal>integration-test</goal>\n                            <goal>verify</goal>\n                        </goals>\n                        <configuration>\n                            <systemPropertyVariables>\n                                <native.image.path>${project.build.directory}/${project.build.finalName}-runner</native.image.path>\n                                <java.util.logging.manager>org.jboss.logmanager.LogManager</java.util.logging.manager>\n                                <maven.home>${maven.home}</maven.home>\n                            </systemPropertyVariables>\n                        </configuration>\n                    </execution>\n                </executions>\n            </plugin>\n        </plugins>"
+        }
+      ],
+      "verify_command": "grep -c 'quarkus-maven-plugin' pom.xml",
+      "verify_expected": "1"
+    },
+    {
+      "step": 22,
+      "description": "Delete SpringBoot3Application.java main class",
+      "file": "src/main/java/org/acme/SpringBoot3Application.java",
+      "action": "DELETE",
+      "changes": [],
+      "verify_command": "test ! -f src/main/java/org/acme/SpringBoot3Application.java && echo OK",
+      "verify_expected": "OK"
+    },
+    {
+      "step": 23,
+      "description": "Delete GraalVMConfig.java — Quarkus handles native image registration automatically",
+      "file": "src/main/java/org/acme/GraalVMConfig.java",
+      "action": "DELETE",
+      "changes": [],
+      "verify_command": "test ! -f src/main/java/org/acme/GraalVMConfig.java && echo OK",
+      "verify_expected": "OK"
+    },
+    {
+      "step": 24,
+      "description": "Delete L2CacheRuntimeHints.java — Quarkus handles native image reflection registration",
+      "file": "src/main/java/org/acme/L2CacheRuntimeHints.java",
+      "action": "DELETE",
+      "changes": [],
+      "verify_command": "test ! -f src/main/java/org/acme/L2CacheRuntimeHints.java && echo OK",
+      "verify_expected": "OK"
+    },
+    {
+      "step": 25,
+      "description": "Delete L2CacheConfiguration.java — STOP sign, but file must be removed since Spring classes won't compile. Quarkus L2 cache config is via application.yml.",
+      "file": "src/main/java/org/acme/L2CacheConfiguration.java",
+      "action": "DELETE",
+      "changes": [],
+      "verify_command": "test ! -f src/main/java/org/acme/L2CacheConfiguration.java && echo OK",
+      "verify_expected": "OK"
+    },
+    {
+      "step": 26,
+      "description": "Create Quarkus application.yml with datasource, hibernate, jackson, otel config",
+      "file": "src/main/resources/application.yml",
+      "action": "CREATE",
+      "content": "quarkus:\n  application:\n    name: springboot3\n  datasource:\n    db-kind: postgresql\n    devservices:\n      image-name: postgres:17\n    jdbc:\n      max-size: 50\n  hibernate-orm:\n    database:\n      generation: none\n    sql-load-script: import.sql\n    fetch:\n      batch-size: 16\n    log:\n      sql: false\n  jackson:\n    serialization-inclusion: non-empty\n  otel:\n    traces:\n      sampler: traceidratio\n      sampler:\n        arg: \"0.1\"\n  http:\n    port: 8080\n\n\"%prod\":\n  quarkus:\n    datasource:\n      username: fruits\n      password: fruits\n      jdbc:\n        url: jdbc:postgresql://localhost:5432/fruits\n",
+      "verify_command": "grep -c 'quarkus.datasource' src/main/resources/application.yml || grep -c 'db-kind' src/main/resources/application.yml",
+      "verify_expected": "1"
+    },
+    {
+      "step": 27,
+      "description": "Rename data.sql to import.sql (Quarkus convention)",
+      "file": "src/main/resources/data.sql",
+      "action": "RENAME",
+      "target": "src/main/resources/import.sql",
+      "changes": [],
+      "verify_command": "test -f src/main/resources/import.sql && echo OK",
+      "verify_expected": "OK"
+    },
+    {
+      "step": 28,
+      "description": "Convert FruitController to JAX-RS FruitResource",
+      "file": "src/main/java/org/acme/rest/FruitController.java",
+      "action": "RENAME",
+      "target": "src/main/java/org/acme/rest/FruitResource.java",
+      "changes": [],
+      "verify_command": "test -f src/main/java/org/acme/rest/FruitResource.java && echo OK",
+      "verify_expected": "OK"
+    },
+    {
+      "step": 29,
+      "description": "Rewrite FruitResource with JAX-RS annotations",
+      "file": "src/main/java/org/acme/rest/FruitResource.java",
+      "action": "CREATE",
+      "content": "package org.acme.rest;\n\nimport jakarta.inject.Inject;\nimport jakarta.validation.Valid;\nimport jakarta.ws.rs.Consumes;\nimport jakarta.ws.rs.GET;\nimport jakarta.ws.rs.POST;\nimport jakarta.ws.rs.Path;\nimport jakarta.ws.rs.PathParam;\nimport jakarta.ws.rs.Produces;\nimport jakarta.ws.rs.core.MediaType;\nimport jakarta.ws.rs.core.Response;\n\nimport org.acme.dto.FruitDTO;\nimport org.acme.service.FruitService;\n\nimport java.util.List;\n\n@Path(\"/fruits\")\n@Produces(MediaType.APPLICATION_JSON)\n@Consumes(MediaType.APPLICATION_JSON)\npublic class FruitResource {\n\n    private final FruitService fruitService;\n\n    @Inject\n    public FruitResource(FruitService fruitService) {\n        this.fruitService = fruitService;\n    }\n\n    @GET\n    public List<FruitDTO> getAll() {\n        return fruitService.getAllFruits();\n    }\n\n    @GET\n    @Path(\"/{name}\")\n    public Response getFruit(@PathParam(\"name\") String name) {\n        return fruitService.getFruitByName(name)\n                .map(fruit -> Response.ok(fruit).build())\n                .orElse(Response.status(Response.Status.NOT_FOUND).build());\n    }\n\n    @POST\n    public FruitDTO addFruit(@Valid FruitDTO fruit) {\n        return fruitService.createFruit(fruit);\n    }\n}\n",
+      "verify_command": "grep -c '@Path(\"/fruits\")' src/main/java/org/acme/rest/FruitResource.java",
+      "verify_expected": "1"
+    },
+    {
+      "step": 30,
+      "description": "Convert FruitService from @Service to @ApplicationScoped and fix @Transactional import",
+      "file": "src/main/java/org/acme/service/FruitService.java",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "import org.springframework.stereotype.Service;",
+          "replace": "import jakarta.enterprise.context.ApplicationScoped;"
+        },
+        {
+          "type": "REPLACE",
+          "find": "import org.springframework.transaction.annotation.Transactional;",
+          "replace": "import jakarta.transaction.Transactional;"
+        },
+        {
+          "type": "REPLACE",
+          "find": "@Service",
+          "replace": "@ApplicationScoped"
+        },
+        {
+          "type": "REPLACE",
+          "find": "import org.springframework.transaction.annotation.Propagation;",
+          "replace": ""
+        }
+      ],
+      "verify_command": "grep -c '@ApplicationScoped' src/main/java/org/acme/service/FruitService.java",
+      "verify_expected": "1"
+    },
+    {
+      "step": 31,
+      "description": "Fix FruitService @Transactional annotations — remove Spring-specific propagation and readOnly attributes",
+      "file": "src/main/java/org/acme/service/FruitService.java",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)",
+          "replace": "@Transactional"
+        }
+      ],
+      "verify_command": "grep -c 'Propagation' src/main/java/org/acme/service/FruitService.java",
+      "verify_expected": "0"
+    },
+    {
+      "step": 32,
+      "description": "Add @Inject to FruitService constructor",
+      "file": "src/main/java/org/acme/service/FruitService.java",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "    public FruitService(FruitRepository fruitRepository)",
+          "replace": "    @Inject\n    public FruitService(FruitRepository fruitRepository)"
+        },
+        {
+          "type": "REPLACE",
+          "find": "import jakarta.enterprise.context.ApplicationScoped;",
+          "replace": "import jakarta.enterprise.context.ApplicationScoped;\nimport jakarta.inject.Inject;"
+        }
+      ],
+      "verify_command": "grep -c '@Inject' src/main/java/org/acme/service/FruitService.java",
+      "verify_expected": "1"
+    },
+    {
+      "step": 33,
+      "description": "Convert FruitRepository from JpaRepository to PanacheRepository",
+      "file": "src/main/java/org/acme/repository/FruitRepository.java",
+      "action": "CREATE",
+      "content": "package org.acme.repository;\n\nimport jakarta.enterprise.context.ApplicationScoped;\nimport io.quarkus.hibernate.orm.panache.PanacheRepository;\nimport org.acme.model.Fruit;\n\nimport java.util.Optional;\n\n@ApplicationScoped\npublic class FruitRepository implements PanacheRepository<Fruit> {\n\n    public Optional<Fruit> findByName(String name) {\n        return find(\"name\", name).firstResultOptional();\n    }\n}\n",
+      "verify_command": "grep -c 'PanacheRepository' src/main/java/org/acme/repository/FruitRepository.java",
+      "verify_expected": "2"
+    },
+    {
+      "step": 34,
+      "description": "Update FruitService to use PanacheRepository methods instead of JpaRepository methods",
+      "file": "src/main/java/org/acme/service/FruitService.java",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "fruitRepository.findAll()",
+          "replace": "fruitRepository.listAll()"
+        },
+        {
+          "type": "REPLACE",
+          "find": "fruitRepository.save(",
+          "replace": "fruitRepository.persist("
+        }
+      ],
+      "verify_command": "grep -c 'listAll' src/main/java/org/acme/service/FruitService.java",
+      "verify_expected": "1"
+    },
+    {
+      "step": 35,
+      "description": "Delete TestApplication.java — Quarkus has no test main class",
+      "file": "src/test/java/org/acme/TestApplication.java",
+      "action": "DELETE",
+      "changes": [],
+      "verify_command": "test ! -f src/test/java/org/acme/TestApplication.java && echo OK",
+      "verify_expected": "OK"
+    },
+    {
+      "step": 36,
+      "description": "Delete ContainersConfig.java — Quarkus DevServices replaces Testcontainers config",
+      "file": "src/test/java/org/acme/ContainersConfig.java",
+      "action": "DELETE",
+      "changes": [],
+      "verify_command": "test ! -f src/test/java/org/acme/ContainersConfig.java && echo OK",
+      "verify_expected": "OK"
+    },
+    {
+      "step": 37,
+      "description": "Delete SpringBoot3ApplicationTests.java — will be replaced",
+      "file": "src/test/java/org/acme/SpringBoot3ApplicationTests.java",
+      "action": "DELETE",
+      "changes": [],
+      "verify_command": "test ! -f src/test/java/org/acme/SpringBoot3ApplicationTests.java && echo OK",
+      "verify_expected": "OK"
+    },
+    {
+      "step": 38,
+      "description": "Create test application.yml for Quarkus with H2 in-memory database",
+      "file": "src/test/resources/application.yml",
+      "action": "CREATE",
+      "content": "quarkus:\n  datasource:\n    db-kind: h2\n    username: sa\n    password: \"\"\n    jdbc:\n      url: jdbc:h2:mem:testdb;DB_CLOSE_DELAY=-1;DB_CLOSE_ON_EXIT=FALSE\n  hibernate-orm:\n    database:\n      generation: drop-and-create\n    sql-load-script: \"no-file\"\n",
+      "verify_command": "grep -c 'db-kind: h2' src/test/resources/application.yml",
+      "verify_expected": "1"
+    },
+    {
+      "step": 39,
+      "description": "Rewrite FruitRepositoryTests for Quarkus",
+      "file": "src/test/java/org/acme/repository/FruitRepositoryTests.java",
+      "action": "CREATE",
+      "content": "package org.acme.repository;\n\nimport io.quarkus.test.junit.QuarkusTest;\nimport jakarta.inject.Inject;\nimport jakarta.transaction.Transactional;\nimport org.acme.model.Fruit;\nimport org.junit.jupiter.api.Test;\n\nimport java.util.Optional;\n\nimport static org.assertj.core.api.Assertions.assertThat;\n\n@QuarkusTest\npublic class FruitRepositoryTests {\n\n    @Inject\n    FruitRepository fruitRepository;\n\n    @Test\n    @Transactional\n    public void testPersistAndFindByName() {\n        Fruit fruit = new Fruit();\n        fruit.setName(\"TestApple\");\n        fruitRepository.persist(fruit);\n\n        Optional<Fruit> found = fruitRepository.findByName(\"TestApple\");\n        assertThat(found).isPresent();\n        assertThat(found.get().getName()).isEqualTo(\"TestApple\");\n    }\n\n    @Test\n    @Transactional\n    public void testListAll() {\n        Fruit fruit1 = new Fruit();\n        fruit1.setName(\"Banana\");\n        fruitRepository.persist(fruit1);\n\n        Fruit fruit2 = new Fruit();\n        fruit2.setName(\"Cherry\");\n        fruitRepository.persist(fruit2);\n\n        assertThat(fruitRepository.listAll()).hasSizeGreaterThanOrEqualTo(2);\n    }\n}\n",
+      "verify_command": "grep -c '@QuarkusTest' src/test/java/org/acme/repository/FruitRepositoryTests.java",
+      "verify_expected": "1"
+    },
+    {
+      "step": 40,
+      "description": "Rewrite FruitControllerTests as FruitResourceTests using @QuarkusTest + @InjectMock + RestAssured",
+      "file": "src/test/java/org/acme/rest/FruitControllerTests.java",
+      "action": "DELETE",
+      "changes": [],
+      "verify_command": "test ! -f src/test/java/org/acme/rest/FruitControllerTests.java && echo OK",
+      "verify_expected": "OK"
+    },
+    {
+      "step": 41,
+      "description": "Create FruitResourceTests with @QuarkusTest, @InjectMock, RestAssured",
+      "file": "src/test/java/org/acme/rest/FruitResourceTests.java",
+      "action": "CREATE",
+      "content": "package org.acme.rest;\n\nimport io.quarkus.test.junit.QuarkusTest;\nimport io.quarkus.test.InjectMock;\nimport org.acme.dto.FruitDTO;\nimport org.acme.service.FruitService;\nimport org.junit.jupiter.api.Test;\nimport org.mockito.Mockito;\n\nimport java.util.Collections;\nimport java.util.List;\nimport java.util.Optional;\n\nimport static io.restassured.RestAssured.given;\nimport static org.hamcrest.Matchers.*;\n\n@QuarkusTest\npublic class FruitResourceTests {\n\n    @InjectMock\n    FruitService fruitService;\n\n    @Test\n    public void testGetAll() {\n        FruitDTO dto = new FruitDTO(\"Apple\", null, Collections.emptyList());\n        Mockito.when(fruitService.getAllFruits()).thenReturn(List.of(dto));\n\n        given()\n            .when().get(\"/fruits\")\n            .then()\n                .statusCode(200)\n                .body(\"$.size()\", is(1))\n                .body(\"[0].name\", equalTo(\"Apple\"));\n\n        Mockito.verify(fruitService).getAllFruits();\n    }\n\n    @Test\n    public void testGetFruitByName() {\n        FruitDTO dto = new FruitDTO(\"Apple\", null, Collections.emptyList());\n        Mockito.when(fruitService.getFruitByName(\"Apple\")).thenReturn(Optional.of(dto));\n\n        given()\n            .when().get(\"/fruits/Apple\")\n            .then()\n                .statusCode(200)\n                .body(\"name\", equalTo(\"Apple\"));\n\n        Mockito.verify(fruitService).getFruitByName(\"Apple\");\n    }\n\n    @Test\n    public void testGetFruitByNameNotFound() {\n        Mockito.when(fruitService.getFruitByName(\"Unknown\")).thenReturn(Optional.empty());\n\n        given()\n            .when().get(\"/fruits/Unknown\")\n            .then()\n                .statusCode(404);\n\n        Mockito.verify(fruitService).getFruitByName(\"Unknown\");\n    }\n\n    @Test\n    public void testAddFruit() {\n        FruitDTO input = new FruitDTO(\"Mango\", null, Collections.emptyList());\n        FruitDTO output = new FruitDTO(\"Mango\", null, Collections.emptyList());\n        Mockito.when(fruitService.createFruit(Mockito.any(FruitDTO.class))).thenReturn(output);\n\n        given()\n            .contentType(\"application/json\")\n            .body(\"{\\\"name\\\":\\\"Mango\\\"}\")\n            .when().post(\"/fruits\")\n            .then()\n                .statusCode(200)\n                .body(\"name\", equalTo(\"Mango\"));\n\n        Mockito.verify(fruitService).createFruit(Mockito.any(FruitDTO.class));\n    }\n}\n",
+      "verify_command": "grep -c '@QuarkusTest' src/test/java/org/acme/rest/FruitResourceTests.java",
+      "verify_expected": "1"
+    },
+    {
+      "step": 42,
+      "description": "Remove any remaining Spring import from FruitService if present",
+      "file": "src/main/java/org/acme/service/FruitService.java",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "find": "import org.springframework.stereotype.Service;\n",
+          "replace": ""
+        },
+        {
+          "type": "REPLACE",
+          "find": "import org.springframework.transaction.annotation.Transactional;\n",
+          "replace": ""
+        },
+        {
+          "type": "REPLACE",
+          "find": "import org.springframework.transaction.annotation.Propagation;\n",
+          "replace": ""
+        }
+      ],
+      "verify_command": "grep -c 'org.springframework' src/main/java/org/acme/service/FruitService.java",
+      "verify_expected": "0"
+    }
+  ],
+  "final_verify": {
+    "build_command": "./mvnw clean package -DskipTests",
+    "test_command": "./mvnw test",
+    "smoke_endpoints": ["/fruits", "/q/health"]
+  }
+}
+```

@@ -1,0 +1,201 @@
+{
+  "module": "springboot3",
+  "generated": "2026-04-13T08:54:22.345086",
+  "steps": [
+    {
+      "action": "MODIFY",
+      "file": "src/main/java/org/acme/repository/FruitRepository.java",
+      "changes": [
+        {
+          "type": "REPLACE",
+          "old": "import java.util.List;\nimport java.util.Optional;\n\nimport org.acme.domain.Fruit;\n\nimport org.springframework.data.jpa.repository.JpaRepository;\nimport org.springframework.stereotype.Repository;\nimport org.springframework.transaction.annotation.Transactional;",
+          "new": "import java.util.List;\nimport java.util.Optional;\n\nimport org.acme.domain.Fruit;\n\nimport org.springframework.data.jpa.repository.JpaRepository;\nimport org.springframework.data.jpa.repository.Query;\nimport org.springframework.stereotype.Repository;\nimport org.springframework.transaction.annotation.Transactional;"
+        },
+        {
+          "type": "REPLACE",
+          "old": "\t@Transactional(propagation = SUPPORTS, readOnly = true)\n  Optional<Fruit> findByName(String name);\n\n  @Override\n  @Transactional(propagation = SUPPORTS, readOnly = true)\n  List<Fruit> findAll();",
+          "new": "\t@Transactional(propagation = SUPPORTS, readOnly = true)\n  @Query(\"SELECT f FROM Fruit f LEFT JOIN FETCH f.storePrices WHERE f.name = :name\")\n  Optional<Fruit> findByName(String name);\n\n  @Override\n  @Transactional(propagation = SUPPORTS, readOnly = true)\n  @Query(\"SELECT DISTINCT f FROM Fruit f LEFT JOIN FETCH f.storePrices\")\n  List<Fruit> findAll();"
+        }
+      ],
+      "step": 1,
+      "stop_id": "stop_001"
+    },
+    {
+      "step": 2,
+      "action": "Change import statement",
+      "description": "Replace Spring's @Transactional import with Jakarta Transactions import in FruitRepository.java",
+      "file": "FruitRepository.java",
+      "before": "import org.springframework.transaction.annotation.Transactional;",
+      "after": "import jakarta.transaction.Transactional;",
+      "stop_id": "stop_003"
+    },
+    {
+      "step": 3,
+      "action": "Remove Spring propagation and readOnly imports if present",
+      "description": "Remove any imports for Spring's Propagation enum or other Spring transaction-related imports that are no longer needed",
+      "file": "FruitRepository.java",
+      "before": "import org.springframework.transaction.annotation.Propagation;",
+      "after": "",
+      "stop_id": "stop_003"
+    },
+    {
+      "step": 4,
+      "action": "Replace @Transactional annotation with Jakarta equivalent using TxType.SUPPORTS",
+      "description": "Change @Transactional(propagation = SUPPORTS, readOnly = true) to @Transactional(Transactional.TxType.SUPPORTS). The readOnly attribute has no direct equivalent in Jakarta Transactions and must be dropped. A comment is added to flag the loss of readOnly semantics for human review.",
+      "file": "FruitRepository.java",
+      "before": "@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)",
+      "after": "@Transactional(Transactional.TxType.SUPPORTS) // TODO: readOnly=true was removed \u2014 Jakarta @Transactional does not support readOnly. Consider using a Hibernate hint (@QueryHint) or EntityManager.setProperty(\"org.hibernate.readOnly\", true) if read-only optimization is needed.",
+      "stop_id": "stop_003"
+    },
+    {
+      "step": 5,
+      "action": "Verify no NESTED propagation usage exists in the file",
+      "description": "Scan FruitRepository.java for any @Transactional(propagation = Propagation.NESTED) usage. If found, replace with @Transactional(Transactional.TxType.REQUIRES_NEW) and add a comment flagging the behavioral difference. NESTED is not supported in Jakarta Transactions / Quarkus.",
+      "file": "FruitRepository.java",
+      "before": "@Transactional(propagation = Propagation.NESTED)",
+      "after": "@Transactional(Transactional.TxType.REQUIRES_NEW) // WARNING: NESTED propagation is not supported in Jakarta Transactions. REQUIRES_NEW is used as closest equivalent but has different rollback semantics \u2014 a nested transaction rollback would not roll back the parent, whereas REQUIRES_NEW creates a fully independent transaction. Human review required.",
+      "stop_id": "stop_003"
+    },
+    {
+      "step": 6,
+      "action": "General propagation mapping reference for any other occurrences in the file",
+      "description": "For any other Spring @Transactional annotations found in FruitRepository.java, apply the following mappings: REQUIRED \u2192 TxType.REQUIRED (or omit, as it is the default), REQUIRES_NEW \u2192 TxType.REQUIRES_NEW, SUPPORTS \u2192 TxType.SUPPORTS, MANDATORY \u2192 TxType.MANDATORY, NOT_SUPPORTED \u2192 TxType.NOT_SUPPORTED, NEVER \u2192 TxType.NEVER. Drop any readOnly, timeout, rollbackFor, noRollbackFor attributes and add TODO comments for human review.",
+      "file": "FruitRepository.java",
+      "before": "@Transactional(propagation = Propagation.REQUIRED)",
+      "after": "@Transactional(Transactional.TxType.REQUIRED)",
+      "stop_id": "stop_003"
+    },
+    {
+      "step": 7,
+      "action": "Replace Spring @Transactional import with Jakarta @Transactional import in FruitService.java",
+      "details": {
+        "file": "FruitService.java",
+        "remove_import": "org.springframework.transaction.annotation.Transactional",
+        "add_import": "jakarta.transaction.Transactional",
+        "note": "Also remove any import of org.springframework.transaction.annotation.Propagation if present"
+      },
+      "stop_id": "stop_004"
+    },
+    {
+      "step": 8,
+      "action": "Replace @Transactional(propagation = SUPPORTS, readOnly = true) with Jakarta equivalent",
+      "details": {
+        "file": "FruitService.java",
+        "original_annotation": "@Transactional(propagation = Propagation.SUPPORTS, readOnly = true)",
+        "replacement_annotation": "@Transactional(Transactional.TxType.SUPPORTS)",
+        "note": "Jakarta @Transactional does not support readOnly attribute. Read-only semantics must be handled differently in Quarkus \u2014 e.g., via Hibernate hints (@QueryHint), Panache query methods, or configuring a read-only datasource. Human decision required for read-only strategy."
+      },
+      "stop_id": "stop_004"
+    },
+    {
+      "step": 9,
+      "action": "Handle readOnly=true semantics lost in migration",
+      "details": {
+        "file": "FruitService.java",
+        "options": [
+          {
+            "option": "A",
+            "description": "Use @QueryHint(name = 'org.hibernate.readOnly', value = 'true') on individual repository/query methods"
+          },
+          {
+            "option": "B",
+            "description": "Use Hibernate Session.setDefaultReadOnly(true) programmatically in the service method"
+          },
+          {
+            "option": "C",
+            "description": "Accept no read-only optimization \u2014 remove readOnly entirely with no replacement if performance impact is negligible"
+          },
+          {
+            "option": "D",
+            "description": "Configure a separate read-only datasource in application.properties and route read queries to it"
+          }
+        ],
+        "human_decision_required": true,
+        "recommendation": "Option A or C depending on performance requirements. For most SUPPORTS-level read methods, Option C is acceptable."
+      },
+      "stop_id": "stop_004"
+    },
+    {
+      "step": 10,
+      "action": "Update propagation syntax from Spring enum style to Jakarta TxType style for all other @Transactional annotations in FruitService.java",
+      "details": {
+        "file": "FruitService.java",
+        "mapping": {
+          "propagation = Propagation.REQUIRED": "Transactional.TxType.REQUIRED (or omit, as it is the default)",
+          "propagation = Propagation.REQUIRES_NEW": "Transactional.TxType.REQUIRES_NEW",
+          "propagation = Propagation.SUPPORTS": "Transactional.TxType.SUPPORTS",
+          "propagation = Propagation.MANDATORY": "Transactional.TxType.MANDATORY",
+          "propagation = Propagation.NOT_SUPPORTED": "Transactional.TxType.NOT_SUPPORTED",
+          "propagation = Propagation.NESTED": "Transactional.TxType.REQUIRES_NEW /* WARNING: NESTED not supported in Jakarta Transactions. REQUIRES_NEW is closest equivalent but creates a new independent transaction instead of a savepoint-based nested transaction. Behavior difference: rollback of inner transaction does NOT roll back to a savepoint in the outer transaction. Review business logic. */"
+        }
+      },
+      "stop_id": "stop_004"
+    },
+    {
+      "step": 11,
+      "action": "Verify no remaining Spring transaction imports or annotations exist",
+      "details": {
+        "file": "FruitService.java",
+        "check_no_remaining_imports": [
+          "org.springframework.transaction.annotation.Transactional",
+          "org.springframework.transaction.annotation.Propagation",
+          "org.springframework.transaction.annotation.Isolation"
+        ],
+        "check_no_remaining_attributes": [
+          "readOnly",
+          "isolation",
+          "timeout",
+          "rollbackFor",
+          "noRollbackFor"
+        ],
+        "note": "Jakarta @Transactional supports rollbackOn and dontRollbackOn instead of rollbackFor/noRollbackFor. If those attributes were used, they need separate migration."
+      },
+      "stop_id": "stop_004"
+    },
+    {
+      "step": 12,
+      "description": "Delete Spring L2 cache config class: L2CacheConfiguration.java",
+      "file": "src/main/java/org/acme/config/L2CacheConfiguration.java",
+      "action": "DELETE",
+      "changes": [],
+      "verify_command": "test ! -f src/main/java/org/acme/config/L2CacheConfiguration.java && echo OK",
+      "verify_expected": "OK",
+      "stop_id": "stop_005"
+    },
+    {
+      "step": 13,
+      "description": "Delete Spring L2 cache config class: GraalVMConfig.java",
+      "file": "src/main/java/org/acme/config/GraalVMConfig.java",
+      "action": "DELETE",
+      "changes": [],
+      "verify_command": "test ! -f src/main/java/org/acme/config/GraalVMConfig.java && echo OK",
+      "verify_expected": "OK",
+      "stop_id": "stop_005"
+    },
+    {
+      "step": 14,
+      "description": "Delete Spring L2 cache config class: L2CacheRuntimeHints.java",
+      "file": "src/main/java/org/acme/config/L2CacheRuntimeHints.java",
+      "action": "DELETE",
+      "changes": [],
+      "verify_command": "test ! -f src/main/java/org/acme/config/L2CacheRuntimeHints.java && echo OK",
+      "verify_expected": "OK",
+      "stop_id": "stop_005"
+    },
+    {
+      "step": 15,
+      "description": "Add Quarkus L2 cache config to src/main/resources/application.yml",
+      "file": "src/main/resources/application.yml",
+      "action": "MODIFY",
+      "changes": [
+        {
+          "type": "APPEND",
+          "text": "  hibernate-orm:\\n    second-level-caching-enabled: true\\n    cache:\\n      \\\"org.acme.domain.Store\\\":\\n        expiration:\\n          max-idle: PT10M\\n        memory:\\n          object-count: 1000"
+        }
+      ],
+      "verify_command": "grep -c 'second-level-caching-enabled' src/main/resources/application.yml",
+      "verify_expected": "1",
+      "stop_id": "stop_005"
+    }
+  ]
+}
