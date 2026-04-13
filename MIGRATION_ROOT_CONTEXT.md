@@ -82,14 +82,14 @@ When you hit a STOP sign: write it to `risks-[module].md` and move on. Do NOT gu
 |--------|---------|-------|
 | `extends JpaRepository<T, ID>` | `implements PanacheRepository<T>` | Use Repository pattern |
 | Add to class: | `@ApplicationScoped` | |
-| `save(entity)` | `persist(entity)` | |
+| `save(entity)` | `persist(entity)` | **persist() returns void** — do NOT assign its return value. After persist, return the entity you passed in: `repo.persist(entity); return entity;` |
 | `findById(id)` | `findByIdOptional(id)` → returns `Optional<T>` | |
 | `findAll()` | `listAll()` | |
 | `deleteById(id)` | `deleteById(id)` | Same |
 | `existsById(id)` | `findByIdOptional(id).isPresent()` | |
 | `findBy<Field>(val)` | `list("<field>", val)` | |
 | `count()` | `count()` | Same |
-| `@Transactional` | `@Transactional` | jakarta.transaction.Transactional |
+| `@Transactional` | `@Transactional` | jakarta.transaction.Transactional — **Jakarta @Transactional has NO `propagation` or `readOnly` attributes**. Map as: `propagation=SUPPORTS` → `@Transactional(Transactional.TxType.SUPPORTS)`, `propagation=REQUIRES_NEW` → `@Transactional(Transactional.TxType.REQUIRES_NEW)`. Drop `readOnly=true` entirely (add a TODO comment). Remove `import static org.springframework.transaction.annotation.Propagation.*` and the Spring Transactional import. |
 
 ### Configuration (application.yml)
 | Spring Key | Quarkus Key |

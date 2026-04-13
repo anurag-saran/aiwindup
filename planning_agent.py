@@ -71,10 +71,20 @@ FORBIDDEN (not implemented, will silently fail):
 ADDING IMPORTS: Use REPLACE on the last import line to append the new import after it.
 Example: find "import org.last.Import;" replace with "import org.last.Import;\\nimport new.Import;"
 
+SEQUENTIAL STEP CONSISTENCY: When multiple steps modify the same file, each step's find
+patterns must match the file as it will exist AFTER all previous steps have run — not the
+original file. Mentally apply each step in order and write find patterns against the result.
+Example: if step N replaces `@GetMapping(produces = MediaType.APPLICATION_JSON_VALUE)` with
+`@GET`, then step N+1 must search for `@GET`, NOT for `@GetMapping(...)`.
+Never write a find pattern for text that an earlier step already replaced.
+
 VERIFY COMMANDS: verify_expected must exactly match shell output.
   - grep -c counts ALL occurrences including imports — set expected accordingly.
   - For deletions: "test ! -f <path> && echo OK" / "OK"
   - For renames: "test -f <new_path> && echo OK" / "OK"
+  - For YAML files: do NOT use grep -c on dotted keys (e.g. 'quarkus.datasource') — YAML
+    uses nested indentation, not dotted keys. Use grep on the actual key token instead
+    (e.g. grep -c 'datasource:') or omit verify_expected to skip output matching.
 
 CONFIG FILES: This project uses {config_format}. Any config changes must target that file
 using the correct syntax for that format.
@@ -118,6 +128,36 @@ include migration steps for every test file listed there. Follow these rules exa
         sql-load-script: "no-file"
 
 Do NOT skip test files — unmigrated tests cause build failures.
+
+POM.XML — CRITICAL RULES (failure to follow these causes build errors):
+  1. ACTION: Always use action CREATE (not MODIFY) to replace the entire pom.xml in one step.
+     Never surgically modify the Spring pom — it leaves broken structure.
+
+  2. BOM IMPORT: The Quarkus BOM must be imported via <dependencyManagement>, NOT as <parent>.
+     The correct pattern is:
+       <dependencyManagement>
+         <dependencies>
+           <dependency>
+             <groupId>io.quarkus.platform</groupId>
+             <artifactId>quarkus-bom</artifactId>
+             <version>${quarkus.platform.version}</version>
+             <type>pom</type>
+             <scope>import</scope>
+           </dependency>
+         </dependencies>
+       </dependencyManagement>
+     NEVER put <type>pom</type> inside <parent> — it is invalid Maven syntax.
+
+  3. VERSION: Use the exact same Quarkus version as the sibling quarkus3 module.
+     Read it from the research document or from quarkus3/pom.xml. Do NOT invent a version.
+     Define it as a property: <quarkus.platform.version>X.Y.Z</quarkus.platform.version>
+     Reference it as: <version>${quarkus.platform.version}</version>
+
+  4. DEPENDENCIES vs DEPENDENCYMANAGEMENT: All runtime and test dependencies go in <dependencies>.
+     Only BOM imports (with <type>pom</type><scope>import</scope>) go in <dependencyManagement>.
+
+  5. PLUGIN VERSION: The quarkus-maven-plugin version must reference ${quarkus.platform.version},
+     NOT ${project.parent.version} (there is no parent).
 
 APPLICATION CONFIG: When generating src/main/resources/application.yml:
   - Use Quarkus devservices for the datasource in dev mode (no hardcoded JDBC URL in root):
